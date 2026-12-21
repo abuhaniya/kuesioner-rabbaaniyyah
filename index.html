@@ -273,6 +273,7 @@ async function copyFrom(id,msgId){
   const ta=$(id);let ok=false;
   try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}
   if(!ok){try{ta.focus();ta.select();ok=document.execCommand("copy")}catch(e){}}
+  try{window.goatcounter?.count?.({path:id==="rekap"?"salin-rekap-anggota":"salin-laporan-pembimbing",title:id==="rekap"?"Salin rekap anggota":"Salin laporan pembimbing",event:true})}catch(e){}
   $(msgId).textContent=ok?"Tersalin ✓ Tempel di WhatsApp.":"Tekan lama teks di atas lalu pilih Salin.";
   if(!ok){ta.focus();ta.select()}
 }
@@ -302,6 +303,11 @@ function start(d){
 }
 h?.ready?h.ready(start):(document.readyState==="loading"?addEventListener("DOMContentLoaded",()=>start(h?.data??null)):start(h?.data??null));
 }
+</script>
+<script>
+/* GoatCounter: penghitung kunjungan. Ganti kode di bawah sesuai kode situs Anda di goatcounter.com */
+const GC_CODE="rabbaaniyyah";
+if(/github\.io$/.test(location.hostname)&&GC_CODE){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.body.appendChild(g)}
 </script>
 </body>
 </html>
